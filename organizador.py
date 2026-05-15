@@ -9,7 +9,7 @@ mensal = {
 }
 
 print("=== Resgistro das despesas ===")
-print("Digite sair para encerrar")
+print("Digite 'sair' para encerrar")
 
 while True:
   print("--- Nova despesa ---")
