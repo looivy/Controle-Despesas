@@ -1,40 +1,60 @@
-from pathlib import Path
-import shutil 
+import pandas as pd 
+from datetime import datetime
 
-def organizarArquivos(pastaOrigem):
-  caminhoBase = Path(pastaOrigem)
+mensal = {
+  "genero":[],
+  "origem":[],
+  "valor":[],
+  "formaPagamento":[]         
+}
 
-  mapeamento = {
-    ".png": "Imagens", 
-    ".jpg": "Imagens",
-    ".jpeg": "Imagens",
-    ".gif": "Imagens",
-    ".mp4": "Videos",
-    ".mkv": "Videos",
-    ".avi": "Videos",
-    ".pdf": "Documentos",
-    ".docx": "Documentos",
-    ".txt": "Documentos",
-    ".mp3": "Musicas",
-    ".wav": "Musicas",
-    ".exe": "Programas",
-    ".msi": "Programas"
-  }
+print("=== Resgistro das despesas ===")
+print("Digite sair para encerrar")
 
-  pastasNecessarias = set(mapeamento.values())
-  pastasNecessarias.add("Outros")
+while True:
+  print("--- Nova despesa ---")
 
-  for pasta in pastasNecessarias:
-    (caminhoBase / pasta).mkdir(exist_ok=True)
+  genero = input("Qual o genero da despesa?").strip()
+  if genero.lower() == "sair":
+    break
 
-  for arquivo in caminhoBase.iterdir():
-    if arquivo.is_file():
-      extensao = arquivo.suffix.lower()
-      subpasta = mapeamento.get(extensao, "Outros")
-      destino = caminhoBase / subpasta / arquivo.name
-      shutil.move(str(arquivo), str(destino))
-      print(f"Movido: {arquivo.name} para {subpasta}")
+  origem = input("Qual a origem da despesa?").strip()
+  if origem.lower() == "sair":
+    break
+  
+  while True:
+    valor = input("Qual o valor da despesa?").strip()
+    if valor.lower() == "sair":
+      break
+    try:
+      valor = float(valor.replace(",", "."))
+      break
+    except ValueError:
+      print("Valor inválido. Digite um valor válido.")
 
-if __name__ == "__main__":
-    pastaOrigem = r"" # Insira o caminho da pasta que deseja organizar
-    organizarArquivos(pastaOrigem)  
+  Pagamento = input("Qual foi a forma de pagamento?").strip()
+  if Pagamento.lower() == "sair":
+    break
+
+  mensal["genero"].append(genero.capitalize())
+  mensal["origem"].append(origem.capitalize())
+  mensal["valor"].append(valor)
+  mensal["formaPagamento"].append(Pagamento.capitalize())
+
+  print(f"Despesa registrada: {genero} - {origem} - R${valor:.2f} - {Pagamento}\n")
+
+# exportar para csv
+if mensal["genero"]:
+  df = pd.DataFrame(mensal)
+
+  total = df["valor"].sum()
+  print(f"\n Total de despesas: R${total:.2f}")
+  print(df.to_string(index=False))
+
+  ControleMensal = f"despesas_{datetime.now().strftime('%d-%m-%Y')}.csv"
+  df.to_csv(ControleMensal, index=False, encoding="utf-8-sig")
+  print(f"Despesas exportadas para {ControleMensal}")
+else:
+  print("Nada registrado")
+
+print(df)      
