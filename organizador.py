@@ -2,8 +2,8 @@ import pandas as pd
 from datetime import datetime
 
 mensal = {
-  "genero":[],
-  "origem":[],
+  "categoria":[],
+  "subcategoria":[],
   "valor":[],
   "formaPagamento":[]         
 }
@@ -14,12 +14,12 @@ print("Digite 'sair' para encerrar")
 while True:
   print("--- Nova despesa ---")
 
-  genero = input("Qual o genero da despesa?").strip()
-  if genero.lower() == "sair":
+  categoria = input("Qual a categoria da despesa?").strip()
+  if categoria.lower() == "sair":
     break
 
-  origem = input("Qual a origem da despesa?").strip()
-  if origem.lower() == "sair":
+  subcategoria = input("Qual a subcategoria da despesa?").strip()
+  if subcategoria.lower() == "sair":
     break
   
   while True:
@@ -36,15 +36,15 @@ while True:
   if Pagamento.lower() == "sair":
     break
 
-  mensal["genero"].append(genero.capitalize())
-  mensal["origem"].append(origem.capitalize())
+  mensal["categoria"].append(categoria.capitalize())
+  mensal["subcategoria"].append(subcategoria.capitalize())
   mensal["valor"].append(valor)
   mensal["formaPagamento"].append(Pagamento.capitalize())
 
-  print(f"Despesa registrada: {genero} - {origem} - R${valor:.2f} - {Pagamento}\n")
+  print(f"Despesa registrada: {categoria} - {subcategoria} - R${valor:.2f} - {Pagamento}\n")
 
 # exportar para csv
-if mensal["genero"]:
+if mensal["categoria"]:
   df = pd.DataFrame(mensal)
 
   total = df["valor"].sum()

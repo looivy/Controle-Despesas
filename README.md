@@ -7,8 +7,8 @@ Script em Python para registrar despesas no terminal e exportar para um arquivo 
 ## Funcionalidades
 
 - Registra despesas informando:
-  - **Gênero** — categoria da despesa (ex: transporte, alimentação)
-  - **Origem** — onde ocorreu o gasto (ex: Uber, Padaria)
+  - **Categoria** — categoria da despesa (ex: transporte, alimentação)
+  - **Subcategoria** — onde ocorreu o gasto (ex: Uber, Padaria)
   - **Valor** — em reais (ex: 10,50)
   - **Forma de pagamento** — como foi pago (ex: pix, cartão, dinheiro)
 - Valida se o valor digitado é numérico
@@ -24,14 +24,14 @@ Script em Python para registrar despesas no terminal e exportar para um arquivo 
 Digite 'sair' para encerrar.
 
 --- Nova despesa ---
-Gênero da despesa: transporte
-Origem da despesa: uber
+Categoria da despesa: transporte
+Subcategoria da despesa: uber
 Valor: R$ 10
 Forma de pagamento: pix
 Despesa registrada: Transporte - Uber - R$ 10,00 - Pix
 
 --- Nova despesa ---
-Gênero da despesa: sair
+Categoria da despesa: sair
 
 Total de despesas: R$10,00
 Despesas exportadas para despesas_15-05-2026.csv
@@ -49,10 +49,10 @@ despesas_DD-MM-AAAA.csv
 
 Exemplo: `despesas_15-05-2026.csv`
 
-| genero      | origem  | valor | forma_pagamento |
-| ----------- | ------- | ----- | --------------- |
-| Transporte  | Uber    | 10.0  | Pix             |
-| Alimentação | Padaria | 99.0  | Dinheiro        |
+| Categoria   | Subcategoria | valor | forma_pagamento |
+| ----------- | ------------ | ----- | --------------- |
+| Transporte  | Uber         | 10.0  | Pix             |
+| Alimentação | Padaria      | 99.0  | Dinheiro        |
 
 ---
 
